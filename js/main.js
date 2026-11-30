@@ -12,8 +12,20 @@ const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 20);
 onScroll();
 window.addEventListener("scroll", onScroll, {passive:true});
 
+// Video editing players: one plays at a time, native controls appear once started
+const edits = document.querySelectorAll(".edit video");
+edits.forEach(v => {
+  const fig = v.closest(".edit");
+  fig.querySelector(".play")?.addEventListener("click", () => { v.controls = true; v.play(); });
+  v.addEventListener("play", () => {
+    fig.classList.add("playing");
+    edits.forEach(o => { if (o !== v) o.pause(); });
+  });
+});
+
 // Fade sections in as they enter the viewport, cards with a small stagger per row
 document.querySelectorAll(".grid .card").forEach((c, i) => c.style.setProperty("--d", (i % 3) * 60 + "ms"));
+document.querySelectorAll(".edits .edit").forEach((c, i) => c.style.setProperty("--d", (i % 4) * 60 + "ms"));
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }

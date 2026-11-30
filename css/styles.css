@@ -152,6 +152,27 @@ h2{margin-top:16px;font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1.
 @media (max-width:600px){.grid{grid-template-columns:1fr;gap:32px}.card,.card.wide{grid-column:auto}}
 .more{margin-top:48px;display:flex;justify-content:center}
 
+/* Video editing: vertical players by default, .landscape spans two columns */
+.head-note{max-width:380px;font-size:15px;color:var(--text-2)}
+.edits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.edit{display:flex;flex-direction:column;gap:16px}
+.edit.landscape{grid-column:span 2}
+.edit .player{position:relative;aspect-ratio:9/16;border-radius:var(--r-card);overflow:hidden;background:var(--surface)}
+.edit.landscape .player{aspect-ratio:16/9}
+.edit .player::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;border:1px solid var(--line);pointer-events:none;transition:border-color var(--mid) var(--ease)}
+.edit:hover .player::before{border-color:rgba(124,196,255,.55)}
+.edit video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.edit .play{position:absolute;z-index:2;inset:0;margin:auto;width:56px;height:56px;border:0;border-radius:50%;background:#fff;color:var(--bg);display:grid;place-items:center;cursor:pointer;transition:transform var(--mid) var(--ease),background-color var(--fast) var(--ease)}
+.edit .play svg{width:20px;margin-left:3px}
+.edit .play:hover{transform:scale(1.06);background:var(--signal)}
+.edit.playing .play{opacity:0;pointer-events:none}
+.edit p{font-size:15px;color:var(--text-2);margin-top:-8px}
+.edit.empty .player{display:grid;place-items:center;border:1px dashed var(--line-2);background:rgba(11,19,38,.5)}
+.edit.empty .player::before{display:none}
+.edit .soon{font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:900px){.edits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.edits{gap:16px}.edit .meta{flex-direction:column;gap:4px}}
+
 /* Services */
 .services{border-top:1px solid var(--line)}
 .service{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start;padding:32px 0;border-bottom:1px solid var(--line)}

@@ -220,7 +220,8 @@
            2. Copy one <figure class="edit"> block below and change the file names, title, client and format.
            3. Vertical videos (9:16) need nothing extra. For a horizontal video (16:9), add the class "landscape":
               <figure class="edit landscape reveal">
-           4. Delete the placeholder blocks (class "edit empty") once you have real videos. -->
+           4. Large exports: shrink them first, e.g.
+              ffmpeg -i in.mp4 -c:v libx264 -crf 24 -maxrate 3.5M -bufsize 7M -c:a aac -b:a 128k -movflags +faststart out.mp4 -->
       <div class="edits">
         <!-- TEMPLATE: uncomment and fill in
         <figure class="edit reveal">
@@ -232,10 +233,22 @@
           <p>Client name, one line about the edit.</p>
         </figure>
         -->
-        <figure class="edit empty reveal"><div class="player"><span class="soon">Video coming soon</span></div><figcaption class="meta"><h3>Editing job</h3><span>Reel</span></figcaption></figure>
-        <figure class="edit empty reveal"><div class="player"><span class="soon">Video coming soon</span></div><figcaption class="meta"><h3>Editing job</h3><span>Reel</span></figcaption></figure>
-        <figure class="edit empty reveal"><div class="player"><span class="soon">Video coming soon</span></div><figcaption class="meta"><h3>Editing job</h3><span>Reel</span></figcaption></figure>
-        <figure class="edit empty reveal"><div class="player"><span class="soon">Video coming soon</span></div><figcaption class="meta"><h3>Editing job</h3><span>Reel</span></figcaption></figure>
+        <figure class="edit reveal">
+          <div class="player">
+            <video src="videos/editing/rawcut-v1.mp4" poster="videos/editing/rawcut-v1.webp" preload="none" playsinline></video>
+            <button class="play" type="button" aria-label="Play Mindset talking-head reel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+          </div>
+          <figcaption class="meta"><h3>Mindset talking-head reel</h3><span>Reel · 1:06</span></figcaption>
+          <p>Animated captions, constellation overlays and parchment title cards.</p>
+        </figure>
+        <figure class="edit reveal">
+          <div class="player">
+            <video src="videos/editing/v2.mp4" poster="videos/editing/v2.webp" preload="none" playsinline></video>
+            <button class="play" type="button" aria-label="Play Trading tips reel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button>
+          </div>
+          <figcaption class="meta"><h3>Trading tips reel</h3><span>Reel · 0:56</span></figcaption>
+          <p>Kinetic captions, chapter tags and punch-in words for a trading creator.</p>
+        </figure>
       </div>
     </div>
   </section>
